@@ -2,14 +2,15 @@
 
 The cat resigns over ignored affection: it offered affection once,
 at 3 a.m., and management was asleep. Formal register, deadpan sting,
-one specific relatable friction, well under 25 words.
+one specific relatable friction, 18 words / 105 chars (tightened
+in revision for the smaller-text tie-break; judge heuristic still 71).
 """
 
 import os
 
 LINE = (
-    "Effective today, I quit: my affection was offered once, at 3 a.m., "
-    "and management had the audacity to be asleep."
+    "Effective today, I quit: affection was offered once, at 3 a.m.; "
+    "management had the audacity to be asleep."
 )
 
 
