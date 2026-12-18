@@ -1,36 +1,24 @@
-"""Entry for make.fun's "The Cat's One-Line Resignation Letter" bounty.
+"""Write the entry text: a cat's one-line formal resignation.
 
-Writes one single line, at most 25 words, to entry.txt in the output
-directory (1-200 characters): a house cat formally resigning from
-its job of living with its human. The same bytes are written on
-every run.
-
-The register is the joke: the cat addresses its human as "staff" and
-files its real grievances as workplace complaints -- the 6 a.m. yowl
-was a meeting request nobody honoured, the litter box remains
-unreviewed, and the sunbeam (its office) has been reassigned. Three
-relatable frictions, one deadpan corporate voice, no stock box or
-knocking-things-off-tables gag.
+The cat resigns over ignored affection: it offered affection once,
+at 3 a.m., and management was asleep. Formal register, deadpan sting,
+one specific relatable friction, well under 25 words.
 """
 
 import os
 
-TEXT = (
-    "Dear staff, I resign: the 6 a.m. yowl was a meeting request, "
-    "the litter box remains unreviewed, and my sunbeam has been reassigned."
+LINE = (
+    "Effective today, I quit: my affection was offered once, at 3 a.m., "
+    "and management had the audacity to be asleep."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    text = TEXT
-    assert "\n" not in text and "\r" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 200, "entry must be 1-200 characters"
-    assert len(text.split()) <= 25, "entry must be at most 25 words"
-    assert text.strip(), "entry must not be only whitespace"
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+    assert 1 <= len(LINE) <= 200 and len(LINE.split()) <= 25
+    assert "\n" not in LINE
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
